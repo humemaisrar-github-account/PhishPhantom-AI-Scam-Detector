@@ -15,6 +15,9 @@ export const SEVERITY_ORDER: Record<Severity, number> = {
 };
 
 export function scoreFindings(findings: Finding[]): number {
+  const actionableFindings = findings.filter((finding) => finding.id !== 'FREE_HOSTING');
+  if (findings.length > 0 && actionableFindings.length === 0) return 0;
+
   const total = findings.reduce((sum, finding) => sum + SEVERITY_WEIGHT[finding.severity], 0);
   return Math.min(100, total);
 }

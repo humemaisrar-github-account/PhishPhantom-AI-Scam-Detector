@@ -42,12 +42,23 @@ function fallbackExplanation(analysis: Analysis): Explanation {
   const top = analysis.findings.slice(0, 3);
   const signals = top.map((finding) => `“${finding.title.toLowerCase()}”`).join(', ');
   const first = analysis.findings[0];
+  const onlySharedHostingSignal =
+    analysis.kind === 'url' &&
+    analysis.findings.length === 1 &&
+    analysis.findings[0].id === 'FREE_HOSTING';
 
   let explanation: string;
 
-  if (analysis.level === 'safe') {
+  if (onlySharedHostingSignal) {
     explanation =
-      `The Phantom swept this ${kind} and found no clear scam signatures. It checked the wording, the pressure tactics, and the ${analysis.linksChecked} ${analysis.linksChecked === 1 ? 'link' : 'links'} it could find.\n\n` +
+      'The only clue is that this site uses a shared hosting platform. Many legitimate portfolios and apps use these services, so this alone does not indicate a scam.\n\n' +
+      'This text-only scan cannot confirm who owns the site, inspect its live page, or check its reputation. Compare the address with the one you expected and verify through a source you trust before entering sensitive information.';
+  } else if (analysis.level === 'safe') {
+    explanation =
+      (analysis.kind === 'url'
+        ? `The Phantom checked this ${kind}'s address structure and found no clear scam signatures.`
+        : `The Phantom checked the wording, pressure tactics, and ${analysis.linksChecked} ${analysis.linksChecked === 1 ? 'link' : 'links'} in this ${kind} and found no clear scam signatures.`) +
+      '\n\n' +
       `That does not make it automatically trustworthy — a clean scan is not a guarantee. If money, passwords, or personal documents are involved, still confirm the sender through an official app or a phone number you look up yourself.`;
   } else if (analysis.level === 'low') {
     explanation =
@@ -121,7 +132,11 @@ Explain what this means to a non-technical person, why the signals matter, and w
 
 export async function buildExplanation(analysis: Analysis): Promise<Explanation> {
   const fallback = fallbackExplanation(analysis);
-  if (!isGeminiConfigured()) return fallback;
+  const onlySharedHostingSignal =
+    analysis.kind === 'url' &&
+    analysis.findings.length === 1 &&
+    analysis.findings[0].id === 'FREE_HOSTING';
+  if (!isGeminiConfigured() || onlySharedHostingSignal) return fallback;
 
   try {
     const raw = await askGemini(buildPrompt(analysis), SYSTEM_PROMPT);

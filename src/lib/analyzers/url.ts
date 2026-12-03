@@ -337,10 +337,10 @@ export function analyzeUrl(raw: string): Analysis {
     if (freeHost) {
       addFinding(findings, {
         id: 'FREE_HOSTING',
-        severity: 'medium',
-        title: 'Free hosting subdomain',
+        severity: 'low',
+        title: 'Shared hosting platform',
         detail:
-          'Free hosting is used by real projects, but it is also easy for scammers to spin up and abandon.',
+          'This platform hosts both legitimate projects and user-created sites. Shared hosting alone is not evidence that a link is malicious.',
         evidence: freeHost,
       });
     }

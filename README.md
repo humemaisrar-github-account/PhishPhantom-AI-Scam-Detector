@@ -165,6 +165,7 @@ The total is capped at 100, then mapped to a level:
 | 46–100 | Critical | Active attack markings |
 
 The score is intended as a **second opinion, not a guarantee**. The interface communicates this limitation clearly.
+Shared hosting by itself (for example, a project hosted on `vercel.app`) is shown as a low-severity observation but does not raise the risk score on its own. A text-only scan cannot verify site ownership, reputation, or live page contents.
 
 ---
 
