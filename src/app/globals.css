@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Eater&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Nosifer&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -88,16 +88,26 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-pumpkin-500 px-6 py-3.5 text-sm font-extrabold text-midnight-950 transition-all duration-300;
-    box-shadow: 0 10px 34px rgba(255, 122, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow:
+      0 6px 0 #b84603,
+      0 14px 34px rgba(255, 122, 24, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
   .btn-primary:hover:not(:disabled) {
     @apply -translate-y-0.5 bg-pumpkin-400;
-    box-shadow: 0 16px 48px rgba(255, 122, 24, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    box-shadow:
+      0 8px 0 #b84603,
+      0 20px 48px rgba(255, 122, 24, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
   }
 
   .btn-primary:active:not(:disabled) {
-    @apply translate-y-0;
+    @apply translate-y-1;
+    box-shadow:
+      0 2px 0 #b84603,
+      0 8px 20px rgba(255, 122, 24, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
 
   .btn-primary:disabled {
@@ -122,11 +132,12 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-pumpkin-500/30 bg-pumpkin-500/10 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.22em] text-pumpkin-300;
+    @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-pumpkin-500/30 bg-pumpkin-500/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-pumpkin-300 sm:px-3.5 sm:text-[10px] sm:tracking-[0.22em];
   }
 
   .section-title {
-    @apply text-3xl font-black tracking-tight text-bone sm:text-4xl;
+    @apply font-horror text-[1.95rem] leading-[1.18] tracking-normal text-bone sm:text-[2.55rem];
+    text-shadow: 0 0 30px rgba(168, 85, 247, 0.22);
   }
 
   .section-sub {
@@ -152,6 +163,23 @@
 
   .icon-btn {
     @apply inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/55 transition hover:border-white/25 hover:bg-white/10 hover:text-bone;
+  }
+
+  .panel-3d {
+    transform-style: preserve-3d;
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.58),
+      0 9px 0 rgba(5, 2, 10, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  .panel-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 161, 66, 0.07), transparent 42%, rgba(168, 85, 247, 0.07));
   }
 }
 
@@ -206,6 +234,61 @@
   .animate-spin-slower {
     animation: slowSpinReverse 60s linear infinite;
   }
+
+  .scene-3d {
+    perspective: 1200px;
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .tilt-card:hover {
+    transform: rotateX(6deg) rotateY(-8deg) translateZ(18px);
+    box-shadow:
+      0 34px 80px rgba(0, 0, 0, 0.6),
+      0 0 42px rgba(255, 122, 24, 0.14);
+  }
+
+  .parallax {
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.18s ease-out;
+  }
+
+  .depth-1 {
+    transform: translateZ(26px);
+  }
+
+  .depth-2 {
+    transform: translateZ(52px);
+  }
+
+  .meter-3d {
+    perspective: 900px;
+  }
+
+  .meter-3d svg {
+    transform: rotateX(11deg);
+    filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.55));
+  }
+
+  .text-creep {
+    font-family: 'Nosifer', 'Creepster', Impact, sans-serif;
+  }
+}
+
+.music-eq span {
+  height: 100%;
+  transform-origin: bottom;
+  transform: scaleY(0.32);
+}
+
+button[aria-pressed='true'] .music-eq span {
+  animation: musicEq 0.9s ease-in-out infinite alternate;
 }
 
 @keyframes slowSpin {
@@ -220,6 +303,18 @@
   }
 }
 
+@keyframes musicEq {
+  0% {
+    transform: scaleY(0.24);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.48);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -228,5 +323,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .tilt-card:hover,
+  .parallax,
+  .meter-3d svg {
+    transform: none !important;
   }
 }

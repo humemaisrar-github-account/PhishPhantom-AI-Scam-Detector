@@ -68,7 +68,7 @@ export function ScanConsole({
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <form onSubmit={submit} className="relative">
-          <div className="panel overflow-hidden">
+          <div className="panel panel-3d overflow-hidden">
             <div className="flex items-center gap-2 border-b border-white/[0.06] bg-midnight-950/60 px-4 py-3">
               <span className="h-2.5 w-2.5 rounded-full bg-blood-500/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-pumpkin-500/80" />
@@ -223,7 +223,7 @@ export function ScanConsole({
           )}
         </form>
 
-        <aside className="panel h-fit p-5">
+        <aside className="panel panel-3d h-fit p-5">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/40">
             Haunted examples
           </p>
@@ -237,7 +237,7 @@ export function ScanConsole({
                 type="button"
                 onClick={() => handleSample(sample.id)}
                 disabled={isScanning}
-                className="group flex w-full items-center gap-3 rounded-xl border border-white/[0.07] bg-midnight-900/50 px-3 py-2.5 text-left transition hover:border-pumpkin-500/30 hover:bg-pumpkin-500/[0.06] disabled:opacity-50"
+                className="tilt-card group flex w-full items-center gap-3 rounded-xl border border-white/[0.07] bg-midnight-900/50 px-3 py-2.5 text-left transition hover:border-pumpkin-500/30 hover:bg-pumpkin-500/[0.06] disabled:opacity-50"
               >
                 <span
                   aria-hidden="true"

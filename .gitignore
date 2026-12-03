@@ -12,3 +12,4 @@ dist/
 Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
+.chrome-test/

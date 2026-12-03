@@ -113,7 +113,7 @@ export function HauntedArchives({
           { label: 'Suspicious', value: stats.suspicious, accent: 'text-pumpkin-300', emoji: '🕯️' },
           { label: 'Calm', value: stats.safe, accent: 'text-toxic-300', emoji: '🌿' },
         ].map((stat) => (
-          <div key={stat.label} className="panel-soft p-4">
+          <div key={stat.label} className="panel-soft tilt-card p-4">
             <dt className="flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-white/40">
               <span aria-hidden="true">{stat.emoji}</span>
               {stat.label}
@@ -124,7 +124,7 @@ export function HauntedArchives({
       </dl>
 
       {archives.length === 0 ? (
-        <div className="panel mt-6 overflow-hidden">
+        <div className="panel panel-3d mt-6 overflow-hidden">
           <div className="relative flex flex-col items-center px-6 py-14 text-center">
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
             <div className="relative">
@@ -179,16 +179,14 @@ export function HauntedArchives({
               <p className="mt-1 text-xs text-white/35">Try a different filter to wake the other entries.</p>
             </div>
           ) : (
-            <ul className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <ul className="scene-3d mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {visible.map((scan) => {
                 const meta = LEVEL_META[scan.level];
 
                 return (
                   <li key={scan.id} className="group relative">
                     <div
-                      className={cn(
-                        'panel flex h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-0.5 group-hover:border-white/20',
-                      )}
+                      className="tilt-card panel flex h-full flex-col overflow-hidden transition duration-300 group-hover:border-white/20"
                     >
                       <div className={cn('h-1 w-full bg-gradient-to-r', meta.bar)} />
                       <div className="flex flex-1 flex-col p-4">

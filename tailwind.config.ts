@@ -42,6 +42,8 @@ const config: Config = {
       },
       fontFamily: {
         display: ['Creepster', 'Impact', 'Haettenschweiler', 'sans-serif'],
+        horror: ['Eater', 'Creepster', 'Impact', 'sans-serif'],
+        creep: ['Nosifer', 'Creepster', 'Impact', 'sans-serif'],
         sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Consolas', 'monospace'],
       },

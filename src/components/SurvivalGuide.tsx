@@ -83,7 +83,7 @@ export function SurvivalGuide() {
           <article
             key={tip.title}
             className={cn(
-              'panel group relative overflow-hidden p-5 transition duration-300 hover:-translate-y-0.5',
+              'panel tilt-card group relative overflow-hidden p-5 transition duration-300',
               tip.border,
             )}
           >
@@ -105,7 +105,7 @@ export function SurvivalGuide() {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-        <div className="panel relative overflow-hidden p-6 sm:p-8">
+        <div className="panel panel-3d relative overflow-hidden p-6 sm:p-8">
           <div className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-pumpkin-500/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-witch-500/10 blur-3xl" />
 
@@ -134,7 +134,7 @@ export function SurvivalGuide() {
           </ol>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl border border-pumpkin-500/25 bg-gradient-to-br from-pumpkin-500/[0.14] via-midnight-900/60 to-witch-600/[0.12] p-6 sm:p-8">
+        <div className="tilt-card relative overflow-hidden rounded-3xl border border-pumpkin-500/25 bg-gradient-to-br from-pumpkin-500/[0.14] via-midnight-900/60 to-witch-600/[0.12] p-6 shadow-[0_26px_70px_rgba(0,0,0,0.55)] sm:p-8">
           <div className="pointer-events-none absolute inset-0 bg-stars opacity-30" />
           <div className="relative flex h-full flex-col justify-between gap-6">
             <div>
@@ -142,7 +142,7 @@ export function SurvivalGuide() {
                 <span className="h-1.5 w-1.5 rounded-full bg-pumpkin-400 animate-glow-pulse" />
                 The oldest rule
               </span>
-              <p className="mt-5 font-display text-4xl leading-[1.05] tracking-wide text-bone sm:text-5xl">
+              <p className="mt-5 font-horror text-[2.35rem] leading-[1.15] text-bone sm:text-[3.15rem]">
                 When in doubt,
                 <span className="mt-1 block text-gradient text-glow">don’t click.</span>
               </p>

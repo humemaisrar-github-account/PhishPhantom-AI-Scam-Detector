@@ -47,7 +47,7 @@ export function ScanReport({ result, copied, onCopy, onClear, onRescan }: ScanRe
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)]">
         <aside className="space-y-4">
-          <div className={cn('panel overflow-hidden', meta.glow)}>
+          <div className={cn('panel panel-3d overflow-hidden', meta.glow)}>
             <div className={cn('h-1.5 w-full bg-gradient-to-r', meta.bar)} />
             <div className="p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -62,7 +62,7 @@ export function ScanReport({ result, copied, onCopy, onClear, onRescan }: ScanRe
                 </span>
               </div>
 
-              <div className="mt-4 flex justify-center">
+              <div className="meter-3d mt-4 flex justify-center">
                 <ThreatMeter score={result.score} level={result.level} />
               </div>
 
@@ -116,7 +116,7 @@ export function ScanReport({ result, copied, onCopy, onClear, onRescan }: ScanRe
         </aside>
 
         <div className="space-y-5">
-          <div className="panel relative overflow-hidden p-5 sm:p-6">
+          <div className="panel panel-3d relative overflow-hidden p-5 sm:p-6">
             <div className="pointer-events-none absolute -right-6 -top-6 opacity-[0.06]">
               <GhostMark className="h-40 w-40" />
             </div>
@@ -155,7 +155,7 @@ export function ScanReport({ result, copied, onCopy, onClear, onRescan }: ScanRe
             </div>
           </div>
 
-          <div className="panel p-5 sm:p-6">
+          <div className="panel panel-3d p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <h3 className="flex items-center gap-2 text-sm font-extrabold text-bone">
                 <span aria-hidden="true">🔎</span> Signals from the other side
@@ -180,7 +180,7 @@ export function ScanReport({ result, copied, onCopy, onClear, onRescan }: ScanRe
                 {result.findings.map((finding) => (
                   <li
                     key={finding.id}
-                    className="rounded-2xl border border-white/[0.07] bg-midnight-900/40 p-3.5 transition hover:border-white/15"
+                    className="tilt-card rounded-2xl border border-white/[0.07] bg-midnight-900/40 p-3.5 transition hover:border-white/15"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={cn('severity-chip', SEVERITY_STYLES[finding.severity])}>

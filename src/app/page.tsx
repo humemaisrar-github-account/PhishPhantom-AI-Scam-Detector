@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AmbientMusic } from '@/components/AmbientMusic';
 import { HauntedArchives } from '@/components/HauntedArchives';
 import { Hero } from '@/components/Hero';
 import { ScanConsole } from '@/components/ScanConsole';
@@ -205,7 +206,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-clip">
       <SiteBackground />
       <SiteHeader />
 
@@ -250,6 +251,7 @@ export default function HomePage() {
       </main>
 
       <SiteFooter />
+      <AmbientMusic />
     </div>
   );
 }
