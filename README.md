@@ -288,4 +288,4 @@ PhishPhantom builds on the fraud-detection concepts explored in an earlier hacka
 
 ## License
 
-Hackathon project. Use and adapt with attribution. 🎃
+MIT License. Copyright (c) 2026 Humema Israr. 🎃

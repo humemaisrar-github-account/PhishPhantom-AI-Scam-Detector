@@ -239,6 +239,31 @@
     perspective: 1200px;
   }
 
+  .tilt-3d {
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(var(--tilt-z, 0px));
+    transition: transform 0.14s ease-out;
+  }
+
+  .tilt-3d__layer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .tilt-3d__layer--1 {
+    transform: translateZ(6px);
+  }
+
+  .tilt-3d__layer--2 {
+    transform: translateZ(14px);
+  }
+
+  .tilt-3d__layer--3 {
+    transform: translateZ(28px);
+  }
+
   .tilt-card {
     transform-style: preserve-3d;
     transition:
@@ -279,6 +304,43 @@
   .text-creep {
     font-family: 'Nosifer', 'Creepster', Impact, sans-serif;
   }
+
+  .radar-sweep {
+    background: conic-gradient(
+      from 0deg,
+      rgba(255, 161, 66, 0.4) 0deg,
+      rgba(255, 161, 66, 0.14) 24deg,
+      transparent 68deg,
+      transparent 360deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 16%, #000 18%);
+    mask: radial-gradient(circle, transparent 16%, #000 18%);
+    animation: radarSweep 9s linear infinite;
+  }
+
+  .radar-ticks {
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.55) 0deg 0.7deg,
+      transparent 0.7deg 10deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 91%, #000 92%);
+    mask: radial-gradient(circle, transparent 91%, #000 92%);
+    opacity: 0.45;
+  }
+
+  .orbit-ring {
+    animation: orbitSpin 30s linear infinite;
+  }
+
+  .scan-beam {
+    animation: scanBeam 6.5s ease-in-out infinite;
+  }
+
+  .radar-bar {
+    animation: radarBar 1.8s ease-in-out infinite alternate;
+    transform-origin: bottom;
+  }
 }
 
 .music-eq span {
@@ -312,6 +374,46 @@ button[aria-pressed='true'] .music-eq span {
   }
   100% {
     transform: scaleY(0.48);
+  }
+}
+
+@keyframes radarSweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanBeam {
+  0% {
+    top: 8%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 90%;
+    opacity: 0;
+  }
+}
+
+@keyframes radarBar {
+  0% {
+    transform: scaleY(0.55);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
   }
 }
 

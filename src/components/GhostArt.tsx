@@ -52,14 +52,32 @@ export function KiroGhost({ className }: { className?: string }) {
           <stop offset="0.6" stopColor="#7c3aed" stopOpacity="0.16" />
           <stop offset="1" stopColor="#7c3aed" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="hero-pumpkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffb347" />
-          <stop offset="0.5" stopColor="#ff7a18" />
-          <stop offset="1" stopColor="#d94f04" />
+        <radialGradient id="hero-pumpkin-body" cx="0.34" cy="0.26" r="0.82">
+          <stop offset="0" stopColor="#ffd27a" />
+          <stop offset="0.24" stopColor="#ffb347" />
+          <stop offset="0.55" stopColor="#f9780f" />
+          <stop offset="0.82" stopColor="#c94e04" />
+          <stop offset="1" stopColor="#8a2f01" />
+        </radialGradient>
+        <linearGradient id="hero-pumpkin-stem" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#b7e77f" />
+          <stop offset="0.45" stopColor="#6fae3c" />
+          <stop offset="1" stopColor="#2f5e1a" />
         </linearGradient>
+        <radialGradient id="hero-pumpkin-face" cx="0.5" cy="0.42" r="0.62">
+          <stop offset="0" stopColor="#ffe6a8" />
+          <stop offset="0.5" stopColor="#ff9f1c" />
+          <stop offset="1" stopColor="#7a2a00" />
+        </radialGradient>
+        <radialGradient id="hero-pumpkin-halo" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ff7a18" stopOpacity="0.55" />
+          <stop offset="0.55" stopColor="#ff7a18" stopOpacity="0.16" />
+          <stop offset="1" stopColor="#ff7a18" stopOpacity="0" />
+        </radialGradient>
         <filter id="hero-pumpkin-glow" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feGaussianBlur stdDeviation="5" result="blur" />
           <feMerge>
+            <feMergeNode in="blur" />
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
@@ -121,22 +139,135 @@ export function KiroGhost({ className }: { className?: string }) {
         />
       </g>
 
-      <g transform="translate(208 262) rotate(6)">
-        <ellipse cx="38" cy="46" rx="38" ry="32" fill="url(#hero-pumpkin)" />
-        <ellipse cx="20" cy="46" rx="18" ry="30" fill="#ff9f1c" opacity="0.55" />
-        <ellipse cx="56" cy="46" rx="18" ry="30" fill="#e85d04" opacity="0.6" />
+      <g transform="translate(204 258) rotate(6)">
+        <ellipse cx="38" cy="46" rx="54" ry="50" fill="url(#hero-pumpkin-halo)" />
+        <ellipse cx="38" cy="80" rx="27" ry="4.5" fill="#1a0b2e" opacity="0.4" />
+
         <path
-          d="M33 17c0-7 6-11 11-11 1 5-2 9-5 12"
-          stroke="#5eea3a"
-          strokeWidth="6"
+          d="M38 11c20 0 34 13 34 35s-14 35-34 35S4 68 4 46 18 11 38 11Z"
+          fill="url(#hero-pumpkin-body)"
+        />
+
+        <path
+          d="M24 14c-5 9-6 22-3 34 3 12 3 22-1 32"
+          stroke="#9c3b02"
+          strokeWidth="1.6"
           strokeLinecap="round"
           fill="none"
+          opacity="0.45"
         />
-        <g filter="url(#hero-pumpkin-glow)" fill="#2a1200">
-          <path d="M18 40l12-9 12 9-12 4-12-4Z" />
-          <path d="M44 40l12-9 12 9-12 4-12-4Z" />
-          <path d="M26 58c4 6 8 8 12 8s8-2 12-8c-5 2-19 2-24 0Z" />
-          <path d="M37 58l2 5 2-5h-4Z" fill="#ffc078" />
+        <path
+          d="M38 11c-4 9-5 22-4 35 1 13 1 25 2 35"
+          stroke="#a63a02"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.35"
+        />
+        <path
+          d="M52 14c5 9 6 22 3 34-3 12-3 22 1 32"
+          stroke="#9c3b02"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.45"
+        />
+
+        <path
+          d="M15 33c-2 7-2 14 0 20"
+          stroke="#ffd99a"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.5"
+        />
+        <path
+          d="M29 20c-1 5-1 10 0 14"
+          stroke="#ffe3b0"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.35"
+        />
+        <ellipse
+          cx="20"
+          cy="24"
+          rx="3.2"
+          ry="5"
+          fill="#ffe3b0"
+          opacity="0.3"
+          transform="rotate(-22 20 24)"
+        />
+
+        <path
+          d="M37 13c-1.5-5 0-10 4-13 1.5 1.5 2.2 3.2 2.2 5.2 2-1.8 4.4-2.8 7-2.8-.2 3.4-1.8 6.2-4.6 8.2-2.2 1.6-5.4 2.6-8.6 2.4Z"
+          fill="url(#hero-pumpkin-stem)"
+        />
+        <path
+          d="M39 11c0-3 .8-6 2.6-8.2"
+          stroke="#d5f5a6"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.55"
+        />
+        <path
+          d="M44 6c1.6-.6 3.2-.8 4.8-.6"
+          stroke="#2f5e1a"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.7"
+        />
+
+        <path
+          d="M49 5c3.4-1.8 6.6-1 8 1.6 1.2 2.2.2 4.6-2.2 5.2 1.8-1.8 1.2-3.8-.6-4.4-1.8-.6-3.6.2-5 1.6"
+          fill="none"
+          stroke="#6fae3c"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M55 1.4c2.8-1.4 5.6-.8 7.4 1.2-2.5 1.6-5.2 1.1-7.4-1.2Z"
+          fill="#8ecf5a"
+        />
+
+        <g filter="url(#hero-pumpkin-glow)" fill="url(#hero-pumpkin-face)">
+          <path d="M15 41 27 30l1 14-13-3Z" />
+          <path d="M61 41 49 30l-1 14 13-3Z" />
+          <path d="M39 47l-4.5 9h9L39 47Z" />
+          <path d="M22 58c4 6 10 9 16 9s12-3 16-9c-6 2.5-10.5 3.5-16 3.5S28 60.5 22 58Z" />
+        </g>
+
+        <g fill="#331500">
+          <path d="M17 41.5 27 32l.7 10.5-10.7-1Z" />
+          <path d="M59 41.5 49 32l-.7 10.5 10.7-1Z" />
+          <path d="M39 49l-3.2 6.5h6.4L39 49Z" />
+          <path d="M24 58.6c4 4.6 9 6.9 14 6.9s10-2.3 14-6.9c-5 2-9.2 2.9-14 2.9s-9-.9-14-2.9Z" />
+        </g>
+
+        <g stroke="#ffc078" strokeWidth="1.2" strokeLinecap="round" opacity="0.85">
+          <path d="M31 60v4.2M38 60.6v5.4M45 60v4.2" />
+        </g>
+        <path
+          d="M33.5 63.5c1.4 1 3 1.5 4.5 1.5s3.1-.5 4.5-1.5"
+          stroke="#ff7a18"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.75"
+        />
+
+        <g
+          stroke="#ffd99a"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.55"
+        >
+          <path d="M17 40.5 27 31.5" />
+          <path d="M59 40.5 49 31.5" />
+          <path d="M22.5 58.5c4 3.8 9 5.8 16.5 5.8" />
         </g>
       </g>
 

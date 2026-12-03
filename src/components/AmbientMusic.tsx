@@ -202,8 +202,88 @@ function startAmbientGraph(): AudioGraph | null {
 
   scheduleChime();
 
+  // =====================================================
+  // === NEW: Haunted Harp Sounds ===
+  // =====================================================
+
+  // A resonant plucked string decay, emulating a harp.
+  function createHarpPluck(context: AudioContext, frequency: number, gain: number = 0.15) {
+    const oscillator = context.createOscillator();
+    const envelope = context.createGain();
+    const filter = context.createBiquadFilter();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    // Pluck envelope: quick attack, exponential decay
+    envelope.gain.value = 0;
+    envelope.gain.setValueAtTime(gain, context.currentTime);
+    envelope.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.5);
+
+    // Low-pass filter for warm tone
+    filter.type = 'lowpass';
+    filter.frequency.value = 800;
+    filter.Q.value = 3;
+
+    oscillator.connect(filter).connect(envelope).connect(master);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 1.5);
+
+    sources.push(oscillator);
+    return { oscillator, envelope, filter };
+  }
+
+  // Glissando-style harp slide from high to low
+  function createHarpGlissando(context: AudioContext, startFreq: number, endFreq: number, duration = 3) {
+    const oscillator = context.createOscillator();
+    const gainNode = context.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = startFreq;
+
+    gainNode.gain.value = 0;
+    gainNode.gain.setTargetAtTime(0.1, context.currentTime, 0.1);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+
+    oscillator.connect(gainNode).connect(master);
+    oscillator.start();
+    oscillator.stop(context.currentTime + duration);
+
+    sources.push(oscillator);
+    return { oscillator, gainNode };
+  }
+
+  // Schedule periodic harp plucks (simulating harp arpeggios)
+  let harpTimer: Timer | null = null;
+
+  function scheduleHarpPluck() {
+    // Random pluck in a haunting range
+    const frequencies = [261.63, 329.63, 392.00, 440.00, 523.25, 659.25]; // E4, G4, C5, E5, A5, B5
+    const freq = frequencies[Math.floor(Math.random() * frequencies.length)];
+    createHarpPluck(context, freq, 0.08 + Math.random() * 0.07);
+
+    harpTimer = setTimeout(scheduleHarpPluck, 3000 + Math.random() * 2000);
+  }
+
+  scheduleHarpPluck();
+
+  // Schedule occasional glissandos
+  let glissandoTimer: Timer | null = null;
+
+  function scheduleGlissando() {
+    const startFreq = 440 + Math.random() * 200; // A4-B5 range
+    const endFreq = 200 + Math.random() * 100;   // A3-A4 range
+    createHarpGlissando(context, startFreq, endFreq, 4 + Math.random() * 3);
+
+    glissandoTimer = setTimeout(scheduleGlissando, 8000 + Math.random() * 4000);
+  }
+
+  scheduleGlissando();
+
   const stop = () => {
     if (melodyTimer) clearTimeout(melodyTimer);
+    if (harpTimer) clearTimeout(harpTimer);
+    if (glissandoTimer) clearTimeout(glissandoTimer);
     for (const timer of timers) clearTimeout(timer);
 
     const now = context.currentTime;

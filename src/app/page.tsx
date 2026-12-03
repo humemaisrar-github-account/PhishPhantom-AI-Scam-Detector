@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
 import { AmbientMusic } from '@/components/AmbientMusic';
 import { HauntedArchives } from '@/components/HauntedArchives';
 import { Hero } from '@/components/Hero';
@@ -66,33 +67,26 @@ export default function HomePage() {
 
     let cancelled = false;
 
-    async function probeEngine() {
-      try {
-        const response = await fetch('/api/scan', { cache: 'no-store' });
-        if (!response.ok) return;
-        const data = (await response.json()) as { aiConfigured?: boolean };
-        if (!cancelled) setAiConfigured(Boolean(data.aiConfigured));
-      } catch {
-        // Offline or server cold start — the local rule engine still works.
-      }
+    function onPointerMove(event: globalThis.PointerEvent) {
+      const x = event.clientX / window.innerWidth - 0.5;
+      const y = event.clientY / window.innerHeight - 0.5;
+      const tiltY = x * 10;
+      const tiltX = -y * 8;
+      document.documentElement.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+      document.documentElement.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
     }
 
-    async function pullArchives() {
-      setIsSyncing(true);
-      try {
-        const synced = await syncCloudArchives();
-        if (!cancelled) setArchives(synced);
-      } catch {
-        // Keep the local archives if cloud sync is unreachable.
-      } finally {
-        if (!cancelled) setIsSyncing(false);
-      }
+    function onPointerLeave() {
+      document.documentElement.style.setProperty('--tilt-x', '0deg');
+      document.documentElement.style.setProperty('--tilt-y', '0deg');
     }
 
-    void probeEngine();
-    void pullArchives();
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerleave', onPointerLeave);
 
     return () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerleave', onPointerLeave);
       cancelled = true;
       if (copyTimer.current) clearTimeout(copyTimer.current);
     };

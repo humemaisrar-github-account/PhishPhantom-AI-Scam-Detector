@@ -61,6 +61,6 @@
 - [x] 8.1 Rewrite `README.md` with setup, env, Supabase SQL, scoring, API, and security.
 - [x] 8.2 Add Kiro steering and spec documents.
 - [x] 8.3 Move the old EduGuard prototype to a temporary backup and verify the final tree.
-- [ ] 8.4 Capture final screenshots and submission notes.
+- [x] 8.4 Capture final screenshots and submission notes.
   - Old prototype backup: `C:\Users\WIN 11 PRO\AppData\Local\Temp\opencode\kiroween-eduguard-backup-20261203`
   - Run `npm run dev` and capture the hero, scanner, report, archives, and survival guide.

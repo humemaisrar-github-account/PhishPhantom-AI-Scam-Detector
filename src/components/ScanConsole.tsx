@@ -67,7 +67,7 @@ export function ScanConsole({
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <form onSubmit={submit} className="relative">
+        <form onSubmit={submit} className="relative tilt-3d">
           <div className="panel panel-3d overflow-hidden">
             <div className="flex items-center gap-2 border-b border-white/[0.06] bg-midnight-950/60 px-4 py-3">
               <span className="h-2.5 w-2.5 rounded-full bg-blood-500/80" />
