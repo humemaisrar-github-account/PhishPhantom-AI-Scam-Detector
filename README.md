@@ -67,7 +67,7 @@ cp .env.example .env.local
 ```env
 # Optional — enables the Gemini explanation layer
 GEMINI_API_KEY=""
-GEMINI_MODEL="gemini-flash-latest"
+GEMINI_MODEL="gemini-3.5-flash-lite"
 
 # Optional — enables cloud archive sync
 NEXT_PUBLIC_SUPABASE_URL=""

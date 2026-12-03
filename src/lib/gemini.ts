@@ -1,4 +1,4 @@
-const DEFAULT_MODEL = 'gemini-flash-latest';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 
 interface GeminiResponse {
   candidates?: Array<{

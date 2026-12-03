@@ -41,7 +41,7 @@ npm run lint
 
 ## Environment
 
-- `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-flash-latest`).
+- `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`).
 - `NEXT_PUBLIC_SUPABASE_URL` plus `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (new projects) or `NEXT_PUBLIC_SUPABASE_ANON_KEY` (legacy) — optional.
 - The app must remain fully functional with none of these set.
 
