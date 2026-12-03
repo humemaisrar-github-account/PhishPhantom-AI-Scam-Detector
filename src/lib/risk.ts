@@ -14,9 +14,20 @@ export const SEVERITY_ORDER: Record<Severity, number> = {
   low: 1,
 };
 
+export const CONTEXT_ONLY_FINDING_IDS = new Set([
+  'FREE_HOSTING',
+  'SCAM_KEYWORDS',
+  'SENSITIVE_PATH',
+  'SUSPICIOUS_TLD',
+  'URL_SHORTENER',
+]);
+
+export function hasOnlyContextualFindings(findings: Finding[]): boolean {
+  return findings.length > 0 && findings.every((finding) => CONTEXT_ONLY_FINDING_IDS.has(finding.id));
+}
+
 export function scoreFindings(findings: Finding[]): number {
-  const actionableFindings = findings.filter((finding) => finding.id !== 'FREE_HOSTING');
-  if (findings.length > 0 && actionableFindings.length === 0) return 0;
+  if (hasOnlyContextualFindings(findings)) return findings.length > 1 ? SEVERITY_WEIGHT.low : 0;
 
   const total = findings.reduce((sum, finding) => sum + SEVERITY_WEIGHT[finding.severity], 0);
   return Math.min(100, total);

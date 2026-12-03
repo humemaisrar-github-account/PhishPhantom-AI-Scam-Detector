@@ -61,6 +61,7 @@ Weights: critical 30, high 18, medium 8, low 3. Total is capped at 100.
 Thresholds: `0` safe, `1–10` low, `11–25` medium, `26–45` high, `46–100` critical.
 
 Findings are de-duplicated by `id` and sorted by severity before scoring. This keeps the score stable and explainable.
+Shared hosting, shortened URLs, common URL wording, login-related paths, and frequently abused domain endings are retained as low-severity context. One such clue alone does not increase the score; multiple distinct contextual clues add only a small amount. Scores are heuristic indicators, not probabilities or guarantees.
 
 ## URL analysis
 

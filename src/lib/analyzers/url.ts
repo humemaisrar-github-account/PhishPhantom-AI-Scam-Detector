@@ -1,5 +1,11 @@
 import type { Analysis, Finding, Severity } from '../types';
-import { scoreFindings, scoreToLevel, sortFindings, verdictFor } from '../risk';
+import {
+  hasOnlyContextualFindings,
+  scoreFindings,
+  scoreToLevel,
+  sortFindings,
+  verdictFor,
+} from '../risk';
 import { truncate } from '../utils';
 
 const SHORTENERS = new Set([
@@ -73,30 +79,10 @@ const TYPOSQUATS: Record<string, string[]> = {
   easypaisa: ['easypaisa-secure', 'easypaisa-verify', 'easy-paisa'],
 };
 
-const SCAM_KEYWORDS: Array<{ word: string; severity: Severity; detail: string }> = [
-  { word: 'free-money', severity: 'critical', detail: 'A literal free-money lure in the URL — a classic scam hook.' },
-  { word: 'prize', severity: 'critical', detail: 'Prize lures are heavily used to push people into fake claim forms.' },
-  { word: 'winner', severity: 'critical', detail: '“Winner” pages are a standard phishing and advance-fee bait.' },
-  { word: 'lottery', severity: 'critical', detail: 'Lottery domains are almost never legitimate when they appear unprompted.' },
-  { word: 'inheritance', severity: 'critical', detail: 'Inheritance lures are a well-known advance-fee fraud pattern.' },
-  { word: 'airdrop', severity: 'high', detail: 'Fake crypto airdrops are used to drain wallets.' },
-  { word: 'giveaway', severity: 'high', detail: 'Giveaway lures are commonly used to harvest clicks and credentials.' },
-  { word: 'claim', severity: 'high', detail: '“Claim” is a common action word in fake reward pages.' },
-  { word: 'cash', severity: 'high', detail: 'Cash-related keywords often signal financial bait.' },
-  { word: 'million', severity: 'high', detail: 'Promises involving millions are a common scam fantasy.' },
-  { word: 'billion', severity: 'high', detail: 'Promises involving billions are a common scam fantasy.' },
-  { word: 'urgent', severity: 'medium', detail: 'Urgency in a URL is a social-engineering pressure tactic.' },
-  { word: 'suspend', severity: 'high', detail: 'Account-suspension lures are a phishing staple.' },
-  { word: 'expire', severity: 'medium', detail: 'Expiry pressure is used to rush victims into clicking.' },
-  { word: 'bitcoin', severity: 'high', detail: 'Crypto themes are frequently used in wallet-draining scams.' },
-  { word: 'crypto', severity: 'medium', detail: 'Crypto URLs are often used in investment fraud.' },
-  { word: 'wallet', severity: 'high', detail: 'Wallet-themed URLs are used to steal seed phrases or credentials.' },
-  { word: 'refund', severity: 'medium', detail: 'Fake refund pages are a common way to harvest bank details.' },
-  { word: 'invoice', severity: 'medium', detail: 'Invoice lures are used to deliver credential phishing and malware.' },
-  { word: 'gift-card', severity: 'high', detail: 'Gift-card payment demands are a hallmark of scams.' },
-  { word: 'usdt', severity: 'high', detail: 'USDT-themed URLs are common in crypto payment scams.' },
-  { word: 'bomb', severity: 'high', detail: 'Threatening language is used in extortion scams.' },
-  { word: 'arrest', severity: 'high', detail: 'Fake arrest threats are used to create panic.' },
+const SCAM_KEYWORDS = [
+  'free-money', 'prize', 'winner', 'lottery', 'inheritance', 'airdrop', 'giveaway',
+  'claim', 'cash', 'million', 'billion', 'urgent', 'suspend', 'expire', 'bitcoin',
+  'crypto', 'wallet', 'refund', 'invoice', 'gift-card', 'usdt', 'bomb', 'arrest',
 ];
 
 const SENSITIVE_PATH_WORDS = [
@@ -304,10 +290,10 @@ export function analyzeUrl(raw: string): Analysis {
   if (SHORTENERS.has(root) || SHORTENERS.has(hostname)) {
     addFinding(findings, {
       id: 'URL_SHORTENER',
-      severity: 'medium',
+      severity: 'low',
       title: 'Shortened link hides its destination',
       detail:
-        'URL shorteners are not automatically malicious, but they hide the final destination until clicked.',
+        'URL shorteners hide the final destination, but legitimate services use them too. This alone does not indicate a scam.',
       evidence: hostname,
     });
   }
@@ -315,9 +301,9 @@ export function analyzeUrl(raw: string): Analysis {
   if (SUSPICIOUS_TLDS.has(suffix)) {
     addFinding(findings, {
       id: 'SUSPICIOUS_TLD',
-      severity: 'medium',
+      severity: 'low',
       title: `Cheap or heavily abused .${suffix} domain`,
-      detail: `The .${suffix} extension is frequently used for disposable phishing domains.`,
+      detail: `The .${suffix} extension is used by legitimate sites too; the domain ending alone is not evidence of a scam.`,
       evidence: root,
     });
   }
@@ -407,18 +393,19 @@ export function analyzeUrl(raw: string): Analysis {
   }
 
   const lowerUrl = input.toLowerCase();
-  let keywordCount = 0;
+  const matchedKeywords: string[] = [];
   for (const keyword of SCAM_KEYWORDS) {
-    if (lowerUrl.includes(keyword.word) && keywordCount < 6) {
-      keywordCount += 1;
-      addFinding(findings, {
-        id: `SCAM_KEYWORD_${keyword.word.toUpperCase().replace(/[^A-Z0-9]/g, '_')}`,
-        severity: keyword.severity,
-        title: `Scam keyword: “${keyword.word}”`,
-        detail: keyword.detail,
-        evidence: truncate(input, 140),
-      });
-    }
+    if (lowerUrl.includes(keyword)) matchedKeywords.push(keyword);
+  }
+  if (matchedKeywords.length > 0) {
+    addFinding(findings, {
+      id: 'SCAM_KEYWORDS',
+      severity: 'low',
+      title: 'Potentially misleading wording in the link',
+      detail:
+        'Reward, urgency, or account-related words can occur in legitimate URLs too. Treat this as a clue, not proof; it matters more when paired with other independent warning signs.',
+      evidence: matchedKeywords.join(', '),
+    });
   }
 
   const typosquatBrands = new Set<string>();
@@ -472,19 +459,16 @@ export function analyzeUrl(raw: string): Analysis {
     });
   }
 
-  let pathWordCount = 0;
-  for (const word of SENSITIVE_PATH_WORDS) {
-    if (pathAndQuery.includes(word) && pathWordCount < 5) {
-      pathWordCount += 1;
-      addFinding(findings, {
-        id: `SENSITIVE_PATH_${word.toUpperCase()}`,
-        severity: 'medium',
-        title: `Sensitive word in the link path: “${word}”`,
-        detail:
-          'Credential and account words in the path are common in phishing pages designed to look like a login flow.',
-        evidence: truncate(url.pathname + url.search, 120),
-      });
-    }
+  const matchedPathWords = SENSITIVE_PATH_WORDS.filter((word) => pathAndQuery.includes(word));
+  if (matchedPathWords.length > 0) {
+    addFinding(findings, {
+      id: 'SENSITIVE_PATH',
+      severity: 'low',
+      title: 'Account-related wording in the link path',
+      detail:
+        'Legitimate sites also use login, account, and verification paths. This wording alone does not indicate phishing.',
+      evidence: matchedPathWords.join(', '),
+    });
   }
 
   if (url.search.length > 150) {
@@ -510,6 +494,7 @@ export function analyzeUrl(raw: string): Analysis {
   const sorted = sortFindings(findings);
   const score = scoreFindings(sorted);
   const level = scoreToLevel(score);
+  const contextualOnly = hasOnlyContextualFindings(sorted);
 
   return {
     kind: 'url',
@@ -518,7 +503,9 @@ export function analyzeUrl(raw: string): Analysis {
     score,
     level,
     verdict: verdictFor(level, 'url'),
-    summary: `${sorted.length} ${sorted.length === 1 ? 'signal' : 'signals'} surfaced · domain ${root || hostname}`,
+    summary: contextualOnly
+      ? `No high-confidence scam signals · contextual clues only · domain ${root || hostname}`
+      : `${sorted.length} ${sorted.length === 1 ? 'signal' : 'signals'} surfaced · domain ${root || hostname}`,
     findings: sorted,
     linksChecked: 1,
   };
