@@ -39,7 +39,7 @@ export function KiroGhost({ className }: { className?: string }) {
       viewBox="0 0 340 360"
       className={cn('h-auto w-full', className)}
       role="img"
-      aria-label="A friendly white ghost holding a glowing jack-o'-lantern"
+      aria-label="A friendly white ghost in a purple witch hat holding a glowing jack-o'-lantern"
     >
       <defs>
         <linearGradient id="hero-ghost-body" x1="0.2" y1="0" x2="0.8" y2="1">
@@ -47,6 +47,15 @@ export function KiroGhost({ className }: { className?: string }) {
           <stop offset="0.55" stopColor="#f5edff" />
           <stop offset="1" stopColor="#d8c4f8" />
         </linearGradient>
+        <linearGradient id="hero-ghost-hat" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#51298a" />
+          <stop offset="0.55" stopColor="#26123f" />
+          <stop offset="1" stopColor="#12091f" />
+        </linearGradient>
+        <radialGradient id="hero-ghost-eye" cx="0.3" cy="0.22" r="0.9">
+          <stop offset="0" stopColor="#3b2457" />
+          <stop offset="1" stopColor="#10091b" />
+        </radialGradient>
         <radialGradient id="hero-ghost-glow" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#a855f7" stopOpacity="0.55" />
           <stop offset="0.6" stopColor="#7c3aed" stopOpacity="0.16" />
@@ -94,6 +103,28 @@ export function KiroGhost({ className }: { className?: string }) {
           strokeWidth="2"
         />
 
+        <g transform="rotate(-7 170 49)">
+          <path
+            d="M143 52 159 14c8 17 21 24 47 28l3 11c-17-4-48-2-66 3Z"
+            fill="url(#hero-ghost-hat)"
+            stroke="#7142a5"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M149 43c16-5 38-3 54 1l2 7c-17-5-38-5-59 0Z"
+            fill="#f9780f"
+          />
+          <path
+            d="M128 54c21-13 65-13 85 1-21 11-63 12-85-1Z"
+            fill="#1a0d2b"
+            stroke="#7142a5"
+            strokeWidth="2"
+          />
+          <rect x="190" y="44" width="7" height="6" rx="1" fill="#ffd27a" />
+          <rect x="192" y="45.5" width="3" height="3" rx="0.5" fill="#3a1c53" />
+        </g>
+
         <path
           d="M76 208c-18 6-27 20-23 36 4 13 16 19 29 15"
           fill="url(#hero-ghost-body)"
@@ -109,8 +140,10 @@ export function KiroGhost({ className }: { className?: string }) {
           strokeLinecap="round"
         />
 
-        <ellipse cx="137" cy="158" rx="12" ry="16" fill="#150a26" />
-        <ellipse cx="203" cy="158" rx="12" ry="16" fill="#150a26" />
+        <ellipse cx="137" cy="158" rx="12" ry="16" fill="url(#hero-ghost-eye)" />
+        <ellipse cx="203" cy="158" rx="12" ry="16" fill="url(#hero-ghost-eye)" />
+        <circle cx="138" cy="163" r="3" fill="#c084fc" opacity="0.9" />
+        <circle cx="204" cy="163" r="3" fill="#c084fc" opacity="0.9" />
         <circle cx="141" cy="152" r="4" fill="#ffffff" opacity="0.9" />
         <circle cx="207" cy="152" r="4" fill="#ffffff" opacity="0.9" />
 
