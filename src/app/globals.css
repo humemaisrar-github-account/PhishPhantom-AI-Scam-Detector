@@ -284,6 +284,17 @@
     transition: transform 0.18s ease-out;
   }
 
+  .hero-ghost-blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: heroGhostBlink 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .hero-ghost-lid {
+    opacity: 0;
+    animation: heroGhostLid 5.2s ease-in-out infinite;
+  }
+
   .depth-1 {
     transform: translateZ(26px);
   }
@@ -403,6 +414,32 @@ button[aria-pressed='true'] .music-eq span {
   100% {
     top: 90%;
     opacity: 0;
+  }
+}
+
+@keyframes heroGhostBlink {
+  0%,
+  88%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  89%,
+  90% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes heroGhostLid {
+  0%,
+  88%,
+  91%,
+  100% {
+    opacity: 0;
+  }
+  89%,
+  90% {
+    opacity: 1;
   }
 }
 

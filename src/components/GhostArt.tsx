@@ -44,8 +44,14 @@ export function KiroGhost({ className }: { className?: string }) {
       <defs>
         <linearGradient id="hero-ghost-body" x1="0.2" y1="0" x2="0.8" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.55" stopColor="#f5edff" />
-          <stop offset="1" stopColor="#d8c4f8" />
+          <stop offset="0.38" stopColor="#faf8ff" />
+          <stop offset="0.76" stopColor="#e9e0f6" />
+          <stop offset="1" stopColor="#c5b3df" />
+        </linearGradient>
+        <linearGradient id="hero-ghost-shadow" x1="0" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.16" />
+          <stop offset="0.58" stopColor="#b6a0d4" stopOpacity="0.02" />
+          <stop offset="1" stopColor="#715695" stopOpacity="0.2" />
         </linearGradient>
         <linearGradient id="hero-ghost-hat" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#51298a" />
@@ -102,6 +108,34 @@ export function KiroGhost({ className }: { className?: string }) {
           stroke="#ede2ff"
           strokeWidth="2"
         />
+        <path
+          d="M170 44c-58 0-94 43-94 108v126c0 13 13 19 23 11l21-16 20 17c8 7 19 7 27 0l19-16 19 16c8 7 19 7 27 0l20-17 21 16c10 8 23 2 23-11V152c0-65-36-108-94-108Z"
+          fill="url(#hero-ghost-shadow)"
+        />
+        <path
+          d="M91 127c-8 28-9 61-5 88"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          opacity="0.58"
+        />
+        <path
+          d="M247 119c9 24 12 52 9 77"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.28"
+        />
+        <path
+          d="M117 236c-4 14-3 29 2 42M220 236c5 13 6 25 3 37M146 269c8 5 17 6 25 3"
+          fill="none"
+          stroke="#9378b7"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          opacity="0.2"
+        />
 
         <g transform="rotate(-7 170 49)">
           <path
@@ -123,6 +157,14 @@ export function KiroGhost({ className }: { className?: string }) {
           />
           <rect x="190" y="44" width="7" height="6" rx="1" fill="#ffd27a" />
           <rect x="192" y="45.5" width="3" height="3" rx="0.5" fill="#3a1c53" />
+          <path
+            d="M139 55c19-7 49-7 68-1"
+            fill="none"
+            stroke="#bd9cdb"
+            strokeWidth="1.5"
+            strokeDasharray="2 4"
+            opacity="0.55"
+          />
         </g>
 
         <path
@@ -140,12 +182,22 @@ export function KiroGhost({ className }: { className?: string }) {
           strokeLinecap="round"
         />
 
-        <ellipse cx="137" cy="158" rx="12" ry="16" fill="url(#hero-ghost-eye)" />
-        <ellipse cx="203" cy="158" rx="12" ry="16" fill="url(#hero-ghost-eye)" />
-        <circle cx="138" cy="163" r="3" fill="#c084fc" opacity="0.9" />
-        <circle cx="204" cy="163" r="3" fill="#c084fc" opacity="0.9" />
-        <circle cx="141" cy="152" r="4" fill="#ffffff" opacity="0.9" />
-        <circle cx="207" cy="152" r="4" fill="#ffffff" opacity="0.9" />
+        <path
+          className="hero-ghost-lid"
+          d="M125 158c7 7 17 7 24 0m42 0c7 7 17 7 24 0"
+          fill="none"
+          stroke="#7d649b"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <g className="hero-ghost-blink">
+          <ellipse cx="137" cy="158" rx="12" ry="16" fill="url(#hero-ghost-eye)" />
+          <ellipse cx="203" cy="158" rx="12" ry="16" fill="url(#hero-ghost-eye)" />
+          <circle cx="138" cy="163" r="3" fill="#c084fc" opacity="0.9" />
+          <circle cx="204" cy="163" r="3" fill="#c084fc" opacity="0.9" />
+          <circle cx="141" cy="152" r="4" fill="#ffffff" opacity="0.9" />
+          <circle cx="207" cy="152" r="4" fill="#ffffff" opacity="0.9" />
+        </g>
 
         <ellipse cx="107" cy="190" rx="17" ry="9" fill="#ff7a18" opacity="0.22" />
         <ellipse cx="233" cy="190" rx="17" ry="9" fill="#a855f7" opacity="0.22" />
