@@ -119,7 +119,7 @@ export function HeroScene({ totalScans, threatsFound, aiConfigured, latest }: He
             </div>
           </div>
 
-          <div className="absolute inset-x-[9%] top-[13%] z-10">
+          <div className="absolute inset-x-[9%] top-[9%] z-10">
             <div className="parallax relative">
               <div
                 aria-hidden="true"
